@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Signup Page (3-step progressive)
+// Medizen AI — Signup Page (3-step progressive)
 // ═══════════════════════════════════════════════════════════════
 
 import { useState, type FormEvent } from 'react';

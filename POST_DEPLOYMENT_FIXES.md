@@ -1,4 +1,4 @@
-# samaramAI — Post-Deployment Backend Fixes
+# Medizen AI — Post-Deployment Backend Fixes
 
 This document outlines the root causes of the backend integration failures encountered after the initial deployment, and the permanent fixes applied to resolve them.
 
@@ -12,18 +12,17 @@ This document outlines the root causes of the backend integration failures encou
 **The Problem:** The frontend sends custom headers like `Authorization` and `x-target-language-name`. Browsers do a "preflight" (OPTIONS) check before allowing these custom headers. The CORS configuration wasn't explicitly allowing these specific headers, causing the browser to reject the requests before they even hit the server logic.
 **The Fix:** Explicitly added `['Content-Type', 'Authorization', 'x-target-language-name']` and the `OPTIONS` method to the backend's allowed CORS config in `server/src/index.js`.
 
-### 3. A Typo in the Render Config (`render.yaml`)
-**The Problem:** In `render.yaml`, the system was configured to look for `GOOGLE_APPLICATION_CREDENTIALS_JSON`. However, the code (`visionService.js`) was actually coded to look for `GOOGLE_CLOUD_API_KEY`. Because of this mismatch, the Medicine Scanner and Translators could never access the Google Vision OCR service.
-**The Fix:** Renamed the variable in `render.yaml` so the names matched perfectly.
+### 3. Direct AI Image Scanning
+**The Problem:** Prescription and medicine scans depended on Google Cloud Vision OCR before sending extracted text to the AI model.
+**The Fix:** The backend now sends validated prescription and medicine images directly to the configured Groq vision model. `GROQ_VISION_MODEL` defaults to `qwen/qwen3.8-27b`; the API key remains server-side in `GROQ_API_KEY`.
 
-### 4. The Missing API Keys
-**The Problem:** The real API keys (Groq, Cloudinary, Google Cloud) live safely in the local `server/.env` file. Because Git ignores `.env` files (for security), Render pulled the code but **none of the API keys**. The `update-render.mjs` script was trying to help, but it was hardcoded to send fake placeholder values like `"your_groq_api_key"` to Render.
-**The Fix:** Created a script (`push-env.js`) that securely read the *real* local keys from `server/.env` and injected them directly into the live Render Dashboard via their API, followed by a manual redeploy.
+### 4. Backend Environment Variables
+Set `GROQ_API_KEY` as a secret in the deployment environment. Set `GROQ_VISION_MODEL` to a supported vision model when overriding its default. Cloudinary and other backend services continue to use their existing environment variables.
 
 ---
 
 ### Summary of Deployment Checks for Future
 If you ever deploy a new backend environment, ensure that:
 1. CORS and Helmet are correctly allowing the frontend origin.
-2. The environment variable names in `render.yaml` match the ones used in the code.
-3. Your actual API keys are manually synced to the Render Dashboard (since `.env` is ignored by git).
+2. `GROQ_API_KEY` is configured as a backend secret and the vision model is supported.
+3. Cloudinary and other required backend secrets are set in the Render Dashboard (`.env` is ignored by git).

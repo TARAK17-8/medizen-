@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Medicine Scanner Page
-// Camera interface, OCR processing, results display
+// Medizen AI — Medicine Scanner Page
+// Camera interface, AI image analysis, results display
 // ═══════════════════════════════════════════════════════════════
 
 import { useState, useRef, useCallback } from 'react';
@@ -58,7 +58,7 @@ export default function MedicineScannerPage() {
     if (!ctx) return;
     ctx.drawImage(videoRef.current, 0, 0);
     const base64 = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
-    await processImage(base64);
+    await processImage(base64, 'image/jpeg');
   }, []);
 
   const handleFileUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,14 +67,14 @@ export default function MedicineScannerPage() {
     const reader = new FileReader();
     reader.onloadend = async () => {
       const base64 = (reader.result as string).split(',')[1];
-      await processImage(base64);
+      await processImage(base64, file.type);
     };
     reader.readAsDataURL(file);
   }, []);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const processImage = async (base64: string) => {
+  const processImage = async (base64: string, mimeType: string) => {
     setStage('processing');
     setErrorMsg(null);
     // Stop camera and any ongoing speech
@@ -92,7 +92,7 @@ export default function MedicineScannerPage() {
       let publicId = '';
       if (isAuthenticated && user?.uid) {
         try {
-          const dataUrl = `data:image/jpeg;base64,${base64}`;
+          const dataUrl = `data:${mimeType};base64,${base64}`;
           const cloudinaryResponse = await uploadToCloudinary(dataUrl, 'samaramai/medicine-scans');
           imageUrl = cloudinaryResponse.secure_url;
           publicId = cloudinaryResponse.public_id;
@@ -101,7 +101,7 @@ export default function MedicineScannerPage() {
         }
       }
 
-      const response = await api.post('/medicine/scan', { image: base64, language });
+      const response = await api.post('/medicine/scan', { image: base64, imageMimeType: mimeType, language });
       const data = response.data.data;
       setResults(data);
       setStage('results');
@@ -113,7 +113,7 @@ export default function MedicineScannerPage() {
             imageUrl,
             publicId,
             uploadedAt: Timestamp.now(),
-            fileType: 'image/jpeg',
+            fileType: mimeType,
             originalFileName: 'medicine_scan.jpg',
             recordType: 'medicine_scan',
             aiSummary: data.identity?.brandName || 'Medicine Scan',
@@ -332,12 +332,13 @@ export default function MedicineScannerPage() {
             {/* Card 1 — Identity */}
             <ResultCard title="Medicine Identity" icon={<Pill size={18} />} color="var(--color-teal-400)">
               <h3 style={{ fontSize: '1.3rem', fontWeight: 700, fontFamily: 'var(--font-display)', marginBottom: '0.25rem' }}>{results.identity.brandName}</h3>
-              <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '0.75rem' }}>{results.identity.genericName} · {results.identity.strength} · {results.identity.form}</p>
+              <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '0.75rem' }}>{results.identity.genericName} · {results.identity.composition ? `Composition: ${results.identity.composition} · ` : ''}{results.identity.strength} · {results.identity.form}</p>
               <div className="flex flex-wrap gap-4" style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
                 <span>Mfr: {results.identity.manufacturer}</span>
                 <span style={{
                   color: results.expiryStatus === 'safe' ? 'var(--color-success)' :
-                         results.expiryStatus === 'expiring_soon' ? 'var(--color-warning)' : 'var(--color-emergency)',
+                         results.expiryStatus === 'expiring_soon' ? 'var(--color-warning)' :
+                         results.expiryStatus === 'expired' ? 'var(--color-emergency)' : 'rgba(255,255,255,0.5)',
                 }}>
                   Exp: {results.identity.expiryDate}
                 </span>

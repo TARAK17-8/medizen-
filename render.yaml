@@ -14,8 +14,8 @@ services:
         sync: false
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
-      - key: GOOGLE_CLOUD_API_KEY
-        sync: false
+      - key: GROQ_VISION_MODEL
+        value: qwen/qwen3.8-27b
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY

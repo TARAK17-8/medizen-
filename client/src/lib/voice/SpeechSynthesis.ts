@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Synthesis Service (TTS)
+// Medizen AI — Voice Synthesis Service (TTS)
 // AI loop prevention: disables mic while speaking
 // ═══════════════════════════════════════════════════════════════
 

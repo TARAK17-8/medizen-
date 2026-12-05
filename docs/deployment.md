@@ -1,4 +1,4 @@
-# samaramAI Deployment Guide
+# Medizen AI Deployment Guide
 
 ## Architecture
 

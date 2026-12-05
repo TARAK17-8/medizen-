@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Adaptive AI Question Flow
+// Medizen AI — Adaptive AI Question Flow
 // One question per screen. Groq AI integration.
 // ChatGPT-style instant voice option matching & auto-navigation
 // ═══════════════════════════════════════════════════════════════
@@ -7,6 +7,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, HelpCircle, ArrowLeft } from 'lucide-react';
+import { isAxiosError } from 'axios';
 import { useSymptomStore } from '@/stores/symptomStore';
 import { useVoiceStore } from '@/stores/voiceStore';
 import { speechRecognizer } from '@/lib/voice/SpeechRecognition';
@@ -14,15 +15,6 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { slideFromRight } from '@/lib/animations';
 import api from '@/lib/api';
 import type { SymptomQuestion } from '@/types/symptom';
-
-// Fallback questions if API unavailable
-const FALLBACK_QUESTIONS: SymptomQuestion[] = [
-  { question: 'When did this start?', options: ['Today', 'A few days ago', 'About a week ago', 'More than a week ago'], questionType: 'duration' },
-  { question: 'How would you describe the sensation?', options: ['Sharp pain', 'Dull ache', 'Burning', 'Pressure or tightness'], questionType: 'quality' },
-  { question: 'Does it come and go, or is it constant?', options: ['Comes and goes', 'Constant', 'Getting worse', 'Getting better'], questionType: 'pattern' },
-  { question: 'Have you noticed any other symptoms?', options: ['Fever or chills', 'Nausea', 'Difficulty breathing', 'None of these'], questionType: 'associated' },
-  { question: 'Have you taken anything for it?', options: ['Over-the-counter medicine', 'Home remedies', 'Prescription medicine', 'Nothing yet'], questionType: 'treatment' },
-];
 
 interface QuestionFlowProps {
   onComplete: () => void;
@@ -34,6 +26,7 @@ export default function QuestionFlow({ onComplete }: QuestionFlowProps) {
   const { t } = useTranslation();
   const [question, setQuestion] = useState<SymptomQuestion | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [matchedOption, setMatchedOption] = useState<string | null>(null);
   const hasProcessedRef = useRef(false);
@@ -81,9 +74,10 @@ export default function QuestionFlow({ onComplete }: QuestionFlowProps) {
 
   const fetchNextQuestion = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const response = await api.post('/symptom/question', {
-        selectedRegion: selectedRegion?.id,
+        selectedRegion: selectedRegion?.name,
         conversationHistory,
       });
       const data = response.data.data;
@@ -97,14 +91,12 @@ export default function QuestionFlow({ onComplete }: QuestionFlowProps) {
       const q = data as SymptomQuestion;
       setQuestion(q);
       setCurrentQuestion(q);
-    } catch {
-      // Use fallback questions
-      if (questionIndex < FALLBACK_QUESTIONS.length) {
-        setQuestion(FALLBACK_QUESTIONS[questionIndex]);
-        setCurrentQuestion(FALLBACK_QUESTIONS[questionIndex]);
-      } else {
-        onComplete();
-      }
+    } catch (requestError) {
+      setQuestion(null);
+      const message = isAxiosError(requestError)
+        ? requestError.response?.data?.error
+        : requestError instanceof Error ? requestError.message : null;
+      setError(typeof message === 'string' ? message : 'Unable to load an AI-generated question. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -150,7 +142,18 @@ export default function QuestionFlow({ onComplete }: QuestionFlowProps) {
     );
   }
 
-  if (!question) return null;
+  if (!question) {
+    return (
+      <div style={{ maxWidth: '500px', margin: '0 auto', textAlign: 'center', padding: '3rem 0' }}>
+        <p role="alert" style={{ color: 'var(--color-text-inverse)', marginBottom: '1.5rem' }}>
+          {error || 'Unable to load an AI-generated question. Please try again.'}
+        </p>
+        <button className="btn-primary" onClick={() => void fetchNextQuestion()}>
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: '500px', margin: '0 auto' }}>

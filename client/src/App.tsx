@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — App Root with React Router
+// Medizen AI — App Root with React Router
 // ═══════════════════════════════════════════════════════════════
 
 import { useEffect } from 'react';

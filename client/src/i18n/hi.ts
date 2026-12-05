@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Hindi Translations (हिंदी)
+// Medizen AI — Hindi Translations (हिंदी)
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKeys } from './types';
@@ -109,7 +109,7 @@ const hi: TranslationKeys = {
   'auth.statAvailable': '24/7 उपलब्ध',
 
   // ── Onboarding ──
-  'onboarding.welcome': 'samaramAI में आपका स्वागत है',
+  'onboarding.welcome': 'Medizen AI में आपका स्वागत है',
   'onboarding.letsSetup': 'आइए आपकी स्वास्थ्य प्रोफ़ाइल सेट करें',
   'onboarding.howOld': 'आपकी उम्र कितनी है?',
   'onboarding.enterAge': 'अपनी उम्र दर्ज करें',
@@ -290,7 +290,7 @@ const hi: TranslationKeys = {
 
   // ── AI Assistant ──
   'ai.title': 'AI स्वास्थ्य सहायक',
-  'ai.greeting': 'नमस्ते! मैं आपका samaramAI स्वास्थ्य सहायक हूं। स्वास्थ्य, दवाओं या लक्षणों के बारे में कुछ भी पूछें।',
+  'ai.greeting': 'नमस्ते! मैं आपका Medizen AI स्वास्थ्य सहायक हूं। स्वास्थ्य, दवाओं या लक्षणों के बारे में कुछ भी पूछें।',
   'ai.placeholder': 'स्वास्थ्य, दवाओं, लक्षणों के बारे में पूछें...',
   'ai.connectionError': 'कनेक्ट नहीं हो सका। कृपया अपना इंटरनेट जांचें और पुनः प्रयास करें।',
   'ai.thinking': 'सोच रहा है...',
@@ -302,7 +302,7 @@ const hi: TranslationKeys = {
 
   // ── Dashboard ──
   'dashboard.welcome': 'स्वागत है',
-  'dashboard.welcomeTo': 'samaramAI',
+  'dashboard.welcomeTo': 'Medizen AI',
   'dashboard.comingPhase2': 'आपका स्वास्थ्य डैशबोर्ड फ़ेज़ 2 में आ रहा है। अभी ये सुविधाएं देखें:',
   'dashboard.exploreFeatures': 'सुविधाएं देखें',
   'dashboard.checkSymptoms': 'लक्षण जांचें',
@@ -325,11 +325,11 @@ const hi: TranslationKeys = {
   'footer.termsOfService': 'सेवा की शर्तें',
   'footer.contactUs': 'हमसे संपर्क करें',
   'footer.medicalDisclaimer': 'चिकित्सा अस्वीकरण:',
-  'footer.disclaimerText': 'samaramAI केवल शैक्षिक उद्देश्यों के लिए स्वास्थ्य जानकारी प्रदान करता है और यह पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। आपातकाल में, तुरंत 108 (भारत) पर कॉल करें।',
-  'footer.copyright': '© {{year}} samaramAI. सर्वाधिकार सुरक्षित। भारत के लिए ❤️ से बनाया गया।',
+  'footer.disclaimerText': 'Medizen AI केवल शैक्षिक उद्देश्यों के लिए स्वास्थ्य जानकारी प्रदान करता है और यह पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। आपातकाल में, तुरंत 108 (भारत) पर कॉल करें।',
+  'footer.copyright': '© {{year}} Medizen AI. सर्वाधिकार सुरक्षित। भारत के लिए ❤️ से बनाया गया।',
 
   // ── Landing Page ──
-  'landing.whyExists': 'samaramAI क्यों है',
+  'landing.whyExists': 'Medizen AI क्यों है',
   'landing.whySubtext': 'भारत में 1,445 लोगों पर 1 डॉक्टर है। अधिकांश परिवार विश्वसनीय मार्गदर्शन के बिना स्वास्थ्य निर्णय लेते हैं। हम इसे बदल रहे हैं।',
   'landing.stat1Value': '700M+',
   'landing.stat1Label': 'आसान स्वास्थ्य सेवा के बिना भारतीय',
@@ -351,7 +351,7 @@ const hi: TranslationKeys = {
   'landing.trustDesc': 'मेडिकल-ग्रेड तकनीक। कोई डेटा बिक्री नहीं। कोई स्पैम नहीं। आपकी स्वास्थ्य जानकारी आपकी है।',
   'landing.testimonialTitle': 'पूरे भारत में परिवारों का भरोसा',
   'landing.finalCtaTitle': 'अपने परिवार की सेहत की रक्षा के लिए तैयार हैं?',
-  'landing.finalCtaDesc': 'स्मार्ट स्वास्थ्य निर्णयों के लिए samaramAI का उपयोग करने वाले हज़ारों भारतीय परिवारों से जुड़ें।',
+  'landing.finalCtaDesc': 'स्मार्ट स्वास्थ्य निर्णयों के लिए Medizen AI का उपयोग करने वाले हज़ारों भारतीय परिवारों से जुड़ें।',
   'landing.finalCtaButton': 'मुफ़्त शुरू करें — कार्ड की आवश्यकता नहीं',
 
   // ── Language Selector ──

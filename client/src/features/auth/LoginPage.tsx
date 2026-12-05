@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Login Page
+// Medizen AI — Login Page
 // ═══════════════════════════════════════════════════════════════
 
 import { useState, type FormEvent } from 'react';

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Language Context Provider
+// Medizen AI — Language Context Provider
 // Single source of truth for the current language.
 // ═══════════════════════════════════════════════════════════════
 

@@ -1,4 +1,4 @@
-Deploying samaramAI Backend to Render
+Deploying Medizen AI Backend to Render
 
 Overview
 - Backend service is configured in `render.yaml` (service name: `samaramai-api`).
@@ -6,12 +6,13 @@ Overview
 
 Required secrets (set as Render "Environment Variables" -> "Secret")
 - GROQ_API_KEY
-- GOOGLE_APPLICATION_CREDENTIALS_JSON (service account JSON string)
 - CLOUDINARY_CLOUD_NAME
 - CLOUDINARY_API_KEY
 - CLOUDINARY_API_SECRET
 - FIREBASE_SERVICE_ACCOUNT_JSON (if using firebase-admin on server)
 - OPENAI_API_KEY (if applicable)
+
+Set `GROQ_VISION_MODEL` to `qwen/qwen3.8-27b` for prescription and medicine image scans.
 
 Quick steps (Render Dashboard)
 1. Go to https://dashboard.render.com and log in.

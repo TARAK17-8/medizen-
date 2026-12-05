@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Telugu Translations (తెలుగు)
+// Medizen AI — Telugu Translations (తెలుగు)
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKeys } from './types';
@@ -109,7 +109,7 @@ const te: TranslationKeys = {
   'auth.statAvailable': '24/7 అందుబాటులో',
 
   // ── Onboarding ──
-  'onboarding.welcome': 'samaramAI కి స్వాగతం',
+  'onboarding.welcome': 'Medizen AI కి స్వాగతం',
   'onboarding.letsSetup': 'మీ ఆరోగ్య ప్రొఫైల్‌ను సెటప్ చేద్దాం',
   'onboarding.howOld': 'మీ వయసు ఎంత?',
   'onboarding.enterAge': 'మీ వయసు నమోదు చేయండి',
@@ -289,7 +289,7 @@ const te: TranslationKeys = {
 
   // ── AI Assistant ──
   'ai.title': 'AI ఆరోగ్య సహాయకుడు',
-  'ai.greeting': 'నమస్కారం! నేను మీ samaramAI ఆరోగ్య సహాయకుడిని. ఆరోగ్యం, మందులు లేదా లక్షణాల గురించి ఏదైనా అడగండి.',
+  'ai.greeting': 'నమస్కారం! నేను మీ Medizen AI ఆరోగ్య సహాయకుడిని. ఆరోగ్యం, మందులు లేదా లక్షణాల గురించి ఏదైనా అడగండి.',
   'ai.placeholder': 'ఆరోగ్యం, మందులు, లక్షణాల గురించి అడగండి...',
   'ai.connectionError': 'కనెక్ట్ కాలేకపోయింది. దయచేసి మీ ఇంటర్నెట్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.',
   'ai.thinking': 'ఆలోచిస్తోంది...',
@@ -301,7 +301,7 @@ const te: TranslationKeys = {
 
   // ── Dashboard ──
   'dashboard.welcome': 'స్వాగతం',
-  'dashboard.welcomeTo': 'samaramAI',
+  'dashboard.welcomeTo': 'Medizen AI',
   'dashboard.comingPhase2': 'మీ ఆరోగ్య డాష్‌బోర్డ్ ఫేజ్ 2 లో వస్తోంది. ప్రస్తుతానికి, ఈ ఫీచర్లను అన్వేషించండి:',
   'dashboard.exploreFeatures': 'ఫీచర్లను అన్వేషించండి',
   'dashboard.checkSymptoms': 'లక్షణాలు తనిఖీ చేయి',
@@ -324,11 +324,11 @@ const te: TranslationKeys = {
   'footer.termsOfService': 'సేవా నిబంధనలు',
   'footer.contactUs': 'మమ్మల్ని సంప్రదించండి',
   'footer.medicalDisclaimer': 'వైద్య నిరాకరణ:',
-  'footer.disclaimerText': 'samaramAI విద్యా ప్రయోజనాల కోసం మాత్రమే ఆరోగ్య సమాచారాన్ని అందిస్తుంది మరియు ఇది వృత్తిపరమైన వైద్య సలహా, రోగ నిర్ధారణ లేదా చికిత్సకు ప్రత్యామ్నాయం కాదు. అత్యవసర పరిస్థితిలో, వెంటనే 108 (భారతదేశం) కు కాల్ చేయండి.',
-  'footer.copyright': '© {{year}} samaramAI. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి. భారతదేశం కోసం ❤️ తో నిర్మించబడింది.',
+  'footer.disclaimerText': 'Medizen AI విద్యా ప్రయోజనాల కోసం మాత్రమే ఆరోగ్య సమాచారాన్ని అందిస్తుంది మరియు ఇది వృత్తిపరమైన వైద్య సలహా, రోగ నిర్ధారణ లేదా చికిత్సకు ప్రత్యామ్నాయం కాదు. అత్యవసర పరిస్థితిలో, వెంటనే 108 (భారతదేశం) కు కాల్ చేయండి.',
+  'footer.copyright': '© {{year}} Medizen AI. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి. భారతదేశం కోసం ❤️ తో నిర్మించబడింది.',
 
   // ── Landing Page ──
-  'landing.whyExists': 'samaramAI ఎందుకు ఉంది',
+  'landing.whyExists': 'Medizen AI ఎందుకు ఉంది',
   'landing.whySubtext': 'భారతదేశంలో 1,445 మందికి 1 డాక్టర్ ఉన్నారు. చాలా కుటుంబాలు నమ్మకమైన మార్గదర్శకత్వం లేకుండా ఆరోగ్య నిర్ణయాలు తీసుకుంటున్నాయి. మేము దానిని మారుస్తున్నాము.',
   'landing.stat1Value': '700M+',
   'landing.stat1Label': 'సులభమైన ఆరోగ్య సంరక్షణ లేని భారతీయులు',
@@ -350,7 +350,7 @@ const te: TranslationKeys = {
   'landing.trustDesc': 'మెడికల్-గ్రేడ్ టెక్నాలజీ. డేటా అమ్మబడదు. స్పామ్ లేదు. మీ ఆరోగ్య సమాచారం మీదే.',
   'landing.testimonialTitle': 'భారతదేశం అంతటా కుటుంబాల నమ్మకం',
   'landing.finalCtaTitle': 'మీ కుటుంబ ఆరోగ్యాన్ని రక్షించడానికి సిద్ధంగా ఉన్నారా?',
-  'landing.finalCtaDesc': 'తెలివైన ఆరోగ్య నిర్ణయాల కోసం samaramAI వాడుతున్న వేలాది భారతీయ కుటుంబాలతో చేరండి.',
+  'landing.finalCtaDesc': 'తెలివైన ఆరోగ్య నిర్ణయాల కోసం Medizen AI వాడుతున్న వేలాది భారతీయ కుటుంబాలతో చేరండి.',
   'landing.finalCtaButton': 'ఉచితంగా ప్రారంభించండి — కార్డ్ అవసరం లేదు',
 
   // ── Language Selector ──

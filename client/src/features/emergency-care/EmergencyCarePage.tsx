@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Emergency Care Page
+// Medizen AI — Emergency Care Page
 // One-tap emergency access, 108 call, hospital finder, first aid
 // ═══════════════════════════════════════════════════════════════
 

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Section Reveal Wrapper
+// Medizen AI — Section Reveal Wrapper
 // Fades in while rising with blur-to-focus on viewport entry
 // ═══════════════════════════════════════════════════════════════
 

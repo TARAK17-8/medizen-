@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Cinematic Navbar
+// Medizen AI — Cinematic Navbar
 // ═══════════════════════════════════════════════════════════════
 
 import { useState, useEffect } from 'react';

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Canvas Particle System
+// Medizen AI — Canvas Particle System
 // Soft circles drifting upward — organic, barely visible, cinematic
 // ═══════════════════════════════════════════════════════════════
 

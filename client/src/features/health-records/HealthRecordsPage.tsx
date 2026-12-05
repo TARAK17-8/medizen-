@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Health Records Page
+// Medizen AI — Health Records Page
 // View/upload prescriptions, lab reports, medical history
 // ═══════════════════════════════════════════════════════════════
 

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Shared Framer Motion Animation Variants
+// Medizen AI — Shared Framer Motion Animation Variants
 // ═══════════════════════════════════════════════════════════════
 
 import type { Variants, Transition } from 'framer-motion';

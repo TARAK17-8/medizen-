@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — UI Store (Zustand)
+// Medizen AI — UI Store (Zustand)
 // ═══════════════════════════════════════════════════════════════
 
 import { create } from 'zustand';

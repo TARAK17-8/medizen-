@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Emergency Routes (Groq AI Intelligence)
+// Medizen AI — Emergency Routes (Groq AI Intelligence)
 // No more rule-based pattern matching. Groq AI decides.
 // ═══════════════════════════════════════════════════════════════
 

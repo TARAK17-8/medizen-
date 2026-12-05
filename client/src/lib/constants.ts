@@ -1,10 +1,10 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Application Constants
+// Medizen AI — Application Constants
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKey } from '@/i18n/types';
 
-export const APP_NAME = 'samaramAI';
+export const APP_NAME = 'Medizen AI';
 export const APP_TAGLINE = 'Healthcare guidance and protection for every family, in every language.';
 
 export const EMERGENCY_NUMBER = '108';

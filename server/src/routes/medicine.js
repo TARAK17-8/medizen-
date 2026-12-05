@@ -1,102 +1,119 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Medicine Routes (Groq AI Intelligence)
-// Pipeline: Google Vision OCR → Groq AI interpretation
+// Medizen AI — Medicine Routes (Groq AI Intelligence)
+// Image scans use Groq's vision-capable model directly.
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';
-import { extractTextFromImage } from '../services/visionService.js';
-import { askGroq, PROMPTS } from '../services/groqService.js';
+import { validateImageInput } from '../services/imageInput.js';
+import { askGroq, askGroqWithVision, getGroqErrorMessage, PROMPTS } from '../services/groqService.js';
 
 export const medicineRouter = Router();
 
 const ensureArray = (val) => {
-  if (Array.isArray(val)) return val;
+  if (Array.isArray(val)) return val.filter((item) => typeof item === 'string');
   if (typeof val === 'string') return val.split(',').map(s => s.trim()).filter(Boolean);
-  return val ? [val] : [];
+  return [];
+};
+
+const LANGUAGE_NAMES = {
+  en: 'English',
+  hi: 'Hindi',
+  te: 'Telugu',
+  ta: 'Tamil',
+  kn: 'Kannada',
+  ml: 'Malayalam',
+  mr: 'Marathi',
+  bn: 'Bengali',
+  gu: 'Gujarati',
+  pa: 'Punjabi',
+  ur: 'Urdu',
 };
 
 // ────────────────────────────────────────────────────────────
-// POST /api/medicine/scan — Full scan pipeline
-// Step 1: Google Vision OCR extracts raw text
-// Step 2: Grok AI interprets everything
+// POST /api/medicine/scan — Direct AI image analysis
 // ────────────────────────────────────────────────────────────
 medicineRouter.post('/scan', async (req, res) => {
   try {
-    const { image, userMedications, userProfile, language } = req.body;
-
-    if (!image) {
-      return res.status(400).json({ success: false, error: 'image (base64) is required' });
+    const { image, imageMimeType, userMedications, userProfile, language } = req.body;
+    const imageInput = validateImageInput(image, imageMimeType);
+    if (!imageInput.valid) {
+      return res.status(imageInput.status).json({ success: false, error: imageInput.error });
     }
+    const targetLanguage = LANGUAGE_NAMES[language] || 'English';
 
-    // Step 1: Google Vision OCR
-    const ocrResult = await extractTextFromImage(image);
+    const visionResult = await askGroqWithVision(
+      PROMPTS.MEDICINE_IMAGE_ANALYSIS,
+      `Analyze this medicine package. Respond in ${targetLanguage}.
 
-    if (!ocrResult.success || !ocrResult.fullText) {
+Patient current medicines: ${(Array.isArray(userMedications) ? userMedications : []).join(', ') || 'None specified'}
+Patient conditions: ${(Array.isArray(userProfile?.chronicConditions) ? userProfile.chronicConditions : []).join(', ') || 'None specified'}
+Patient age: ${userProfile?.age || 'Unknown'}
+
+Do not infer personal dosage instructions. Report only details visible in the image and reliable general medicine information for a confidently identified product.`,
+      imageInput.imageData,
+      imageInput.mimeType,
+      0.1,
+    );
+
+    if (
+      visionResult.isIdentified !== true ||
+      (visionResult.confidence || '').toLowerCase() !== 'high' ||
+      typeof visionResult.brandName !== 'string' ||
+      !visionResult.brandName.trim()
+    ) {
       return res.status(422).json({
         success: false,
-        error: 'Could not read text from image. Please try a clearer photo or type the medicine name.',
-        data: { extractedText: ocrResult.fullText || '' },
+        error: 'Could not confidently identify this medicine. Please try a clearer image showing the medicine name and label.',
       });
     }
 
-    // Step 2: Grok AI interprets the OCR text
-    const userMessage = `OCR text from medicine image: "${ocrResult.fullText}"
-
-Patient current medicines: ${(userMedications || []).join(', ') || 'None specified'}
-Patient conditions: ${userProfile?.chronicConditions?.join(', ') || 'None specified'}
-Patient age: ${userProfile?.age || 'Unknown'}
-
-Identify this medicine and provide complete information including interaction checks.
-IMPORTANT: The patient's language is "${language || 'en'}". You MUST translate the following fields into this language (return the JSON values in this language):
-- whatItTreats
-- howToTake
-- commonSideEffects
-- seriousSideEffects
-- storageInstructions
-- doNotTakeWith
-- interactions.description
-- interactions.action
-- patientSpecificWarnings
-DO NOT translate the brandName or genericName. They should remain in English.`;
-
-    const grokResult = await askGroq(PROMPTS.MEDICINE_IDENTIFICATION, userMessage, 0.1);
-
-    // Normalize response to match frontend's expected shape
+    const expiryDate = typeof visionResult.expiryDate === 'string' ? visionResult.expiryDate : '';
+    const expiryStatus = expiryDate && ['safe', 'expiring_soon', 'expired'].includes(visionResult.expiryStatus)
+      ? visionResult.expiryStatus
+      : 'unknown';
     const normalizedResult = {
       identity: {
-        brandName: grokResult.brandName || 'Unknown Medicine',
-        genericName: grokResult.genericName || '',
-        strength: grokResult.strength || '',
-        form: grokResult.form || 'tablet',
-        manufacturer: grokResult.manufacturer || '',
-        expiryDate: grokResult.expiryDate || '',
+        brandName: visionResult.brandName.trim(),
+        genericName: typeof visionResult.genericName === 'string' ? visionResult.genericName : '',
+        composition: typeof visionResult.composition === 'string' ? visionResult.composition : '',
+        strength: typeof visionResult.strength === 'string' ? visionResult.strength : '',
+        form: typeof visionResult.form === 'string' ? visionResult.form : '',
+        manufacturer: typeof visionResult.manufacturer === 'string' ? visionResult.manufacturer : '',
+        expiryDate,
         batchNumber: '',
-        storageInstructions: grokResult.storageInstructions || 'Store in a cool, dry place below 30°C',
+        storageInstructions: typeof visionResult.storageInstructions === 'string' ? visionResult.storageInstructions : '',
       },
-      purpose: grokResult.whatItTreats || '',
-      howToTake: grokResult.howToTake || '',
+      purpose: typeof visionResult.purpose === 'string' ? visionResult.purpose : '',
+      howToTake: [
+        visionResult.howToTake,
+        visionResult.labelInstructions,
+      ].filter((instruction) => typeof instruction === 'string' && instruction.trim()).join(' · '),
       sideEffects: {
-        common: ensureArray(grokResult.commonSideEffects),
-        serious: ensureArray(grokResult.seriousSideEffects),
+        common: ensureArray(visionResult.commonSideEffects),
+        serious: ensureArray(visionResult.seriousSideEffects),
       },
-      contraindications: ensureArray(grokResult.doNotTakeWith),
-      interactions: (grokResult.interactions || []).map((i) => ({
+      contraindications: ensureArray(visionResult.doNotTakeWith),
+      interactions: (Array.isArray(visionResult.interactions) ? visionResult.interactions : [])
+        .filter((i) => i && typeof i === 'object')
+        .map((i) => ({
         medicationName: i.medicine,
         severity: { minor: 1, moderate: 2, major: 4, contraindicated: 5 }[i.severity] || 2,
         description: i.description,
         recommendation: i.action,
-      })),
-      expiryStatus: grokResult.isExpired ? 'expired' : grokResult.expiringSoon ? 'expiring_soon' : 'safe',
-      warningLevel: grokResult.warningLevel || 'safe',
-      patientSpecificWarnings: ensureArray(grokResult.patientSpecificWarnings),
+        })),
+      expiryStatus,
+      warningLevel: ['safe', 'caution', 'warning', 'danger'].includes(visionResult.warningLevel)
+        ? visionResult.warningLevel
+        : 'unknown',
+      patientSpecificWarnings: ensureArray(visionResult.patientSpecificWarnings),
     };
 
     res.json({ success: true, data: normalizedResult });
   } catch (error) {
     console.error('[Medicine/Scan]', error.message);
-    res.status(500).json({
+    res.status(error?.status === 429 ? 503 : 502).json({
       success: false,
-      error: 'Scan failed. Please try again or type the medicine name manually.',
+      error: getGroqErrorMessage(error),
     });
   }
 });

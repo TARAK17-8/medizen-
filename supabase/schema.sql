@@ -1,5 +1,5 @@
 -- ==============================================================================
--- samaramAI — Supabase PostgreSQL Schema & RLS Policies
+-- Medizen AI — Supabase PostgreSQL Schema & RLS Policies
 -- ==============================================================================
 
 -- 1. EXTENSIONS

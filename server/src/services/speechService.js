@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Speech Service (Whisper API Wrapper)
+// Medizen AI — Speech Service (Whisper API Wrapper)
 // ═══════════════════════════════════════════════════════════════
 
 import fs from 'fs';

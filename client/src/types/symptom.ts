@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Symptom Checker Type Definitions
+// Medizen AI — Symptom Checker Type Definitions
 // ═══════════════════════════════════════════════════════════════
 
 export type BodyView = 'front' | 'back';

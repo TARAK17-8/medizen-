@@ -1,14 +1,15 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Symptom Checker Page (Orchestrator)
+// Medizen AI — Symptom Checker Page (Orchestrator)
 // Routes between: region → questions → severity → confirm → results
 // ═══════════════════════════════════════════════════════════════
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { isAxiosError } from 'axios';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useSymptomStore } from '@/stores/symptomStore';
-import { useAuthStore } from '@/stores/authStore';
 import BodyDiagram from './BodyDiagram';
 import QuestionFlow from './QuestionFlow';
 import SeveritySelector from './SeveritySelector';
@@ -21,6 +22,7 @@ export default function SymptomCheckerPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { currentStep, selectedRegion, selectRegion, goBack, reset, setStep } = useSymptomStore();
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
 
   const handleSelectRegion = (region: BodyRegion) => {
     selectRegion(region);
@@ -101,7 +103,7 @@ export default function SymptomCheckerPage() {
           {/* Step: Confirmation */}
           {currentStep === 'confirmation' && (
             <motion.div key="confirmation" variants={slideFromRight} initial="hidden" animate="visible" exit="exit">
-              <ConfirmationScreen />
+              <ConfirmationScreen analysisError={analysisError} setAnalysisError={setAnalysisError} />
             </motion.div>
           )}
 
@@ -131,46 +133,34 @@ export default function SymptomCheckerPage() {
 }
 
 // ── Confirmation Screen ──
-function ConfirmationScreen() {
+function ConfirmationScreen({
+  analysisError,
+  setAnalysisError,
+}: {
+  analysisError: string | null;
+  setAnalysisError: (message: string | null) => void;
+}) {
   const { selectedRegion, conversationHistory, severity, setStep, setLoading, setAnalysis } = useSymptomStore();
-  const user = useAuthStore((s) => s.user);
   const { t } = useTranslation();
 
   const handleSubmit = async () => {
+    setAnalysisError(null);
     setStep('analyzing');
     setLoading(true);
 
     try {
       const response = await api.post('/symptom/analyze', {
-        selectedRegion: selectedRegion?.id,
+        selectedRegion: selectedRegion?.name,
         conversationHistory,
         severity,
-        userProfile: user ? {
-          age: 30,
-          gender: 'not_specified',
-          chronicConditions: [],
-          allergies: [],
-          medications: [],
-        } : undefined,
       });
       setAnalysis(response.data.data);
-    } catch {
-      // Fallback mock analysis for demo
-      setAnalysis({
-        isEmergency: false,
-        lowConfidence: false,
-        conditions: [
-          { name: 'Gastroesophageal Reflux', plainName: 'Acid Reflux (GERD)', confidence: 78, description: 'Stomach acid flowing back into the esophagus causing heartburn and chest discomfort.' },
-          { name: 'Costochondritis', plainName: 'Chest Wall Inflammation', confidence: 52, description: 'Inflammation of the cartilage connecting ribs to the breastbone.' },
-        ],
-        urgencyLevel: 'low',
-        nextSteps: [
-          'Avoid spicy and acidic foods for the next few days',
-          'Try over-the-counter antacids after meals',
-          'Schedule a visit with your doctor if symptoms persist beyond a week',
-        ],
-        disclaimer: 'This is an AI-generated health assessment and not a medical diagnosis. Always consult a qualified healthcare professional.',
-      });
+    } catch (requestError) {
+      const message = isAxiosError(requestError)
+        ? requestError.response?.data?.error
+        : requestError instanceof Error ? requestError.message : null;
+      setAnalysisError(typeof message === 'string' ? message : 'Symptom analysis failed. Please try again.');
+      setStep('confirmation');
     } finally {
       setLoading(false);
     }
@@ -180,6 +170,11 @@ function ConfirmationScreen() {
     <div>
       <h2 className="text-display-md" style={{ marginBottom: '0.5rem' }}>{t('symptom.results')}</h2>
       <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2rem' }}>{t('symptom.nextSteps')}</p>
+      {analysisError && (
+        <p role="alert" style={{ color: 'var(--color-emergency)', marginBottom: '1rem' }}>
+          {analysisError}
+        </p>
+      )}
 
       {/* Summary cards */}
       <div className="flex flex-col gap-3" style={{ marginBottom: '2rem' }}>

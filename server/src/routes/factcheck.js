@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Health Fact Checker Routes (Groq AI)
+// Medizen AI — Health Fact Checker Routes (Groq AI)
 // Fights WhatsApp health misinformation
 // ═══════════════════════════════════════════════════════════════
 

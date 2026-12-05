@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Global Voice Assistant Overlay
+// Medizen AI — Global Voice Assistant Overlay
 // ═══════════════════════════════════════════════════════════════
 
 import { useState, useEffect } from 'react';

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Symptom Checker Store (Zustand)
+// Medizen AI — Symptom Checker Store (Zustand)
 // ═══════════════════════════════════════════════════════════════
 
 import { create } from 'zustand';

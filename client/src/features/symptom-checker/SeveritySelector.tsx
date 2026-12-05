@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Emoji Severity Selector
+// Medizen AI — Emoji Severity Selector
 // ═══════════════════════════════════════════════════════════════
 
 import { motion } from 'framer-motion';

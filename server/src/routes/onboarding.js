@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Onboarding Routes
+// Medizen AI — Onboarding Routes
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';

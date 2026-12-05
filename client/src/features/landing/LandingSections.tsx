@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Remaining Landing Sections (Sections 04–11)
+// Medizen AI — Remaining Landing Sections (Sections 04–11)
 // Severity, Multilingual, Offline, Family, Trust, Testimonials, CTA
 // ═══════════════════════════════════════════════════════════════
 
@@ -331,7 +331,7 @@ export function TrustSection() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                     <th style={{ padding: '1rem', textAlign: 'left', color: 'rgba(255,255,255,0.5)' }}>{t('nav.features')}</th>
-                    <th style={{ padding: '1rem', textAlign: 'center', color: 'var(--color-teal-400)', fontWeight: 700 }}>samaramAI</th>
+                    <th style={{ padding: '1rem', textAlign: 'center', color: 'var(--color-teal-400)', fontWeight: 700 }}>Medizen AI</th>
                     <th style={{ padding: '1rem', textAlign: 'center', color: 'rgba(255,255,255,0.3)' }}>Others</th>
                   </tr>
                 </thead>
@@ -383,19 +383,19 @@ export function TestimonialsSection() {
           <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
             {[
               {
-                quote: "My mother had chest pain at 2 AM. samaramAI detected a cardiac pattern and connected us to 108 before I even understood what was happening. The hospital said those 10 minutes saved her.",
+                quote: "My mother had chest pain at 2 AM. Medizen AI detected a cardiac pattern and connected us to 108 before I even understood what was happening. The hospital said those 10 minutes saved her.",
                 name: 'Lakshmi Reddy',
                 location: 'Vijayawada, Andhra Pradesh',
                 avatar: '#A78BFA',
               },
               {
-                quote: "I scanned my father's medicine strip and samaramAI found a dangerous interaction with his blood pressure pills. Our pharmacist confirmed it. This app caught what humans missed.",
+                quote: "I scanned my father's medicine strip and Medizen AI found a dangerous interaction with his blood pressure pills. Our pharmacist confirmed it. This app caught what humans missed.",
                 name: 'Rajesh Kumar',
                 location: 'Patna, Bihar',
                 avatar: '#60A5FA',
               },
               {
-                quote: "In our village, the nearest doctor is 40km away. With samaramAI, I can check my children's symptoms in Tamil, even without internet. It tells me whether to travel or wait. This is priceless.",
+                quote: "In our village, the nearest doctor is 40km away. With Medizen AI, I can check my children's symptoms in Tamil, even without internet. It tells me whether to travel or wait. This is priceless.",
                 name: 'Meenakshi S.',
                 location: 'Dindigul, Tamil Nadu',
                 avatar: '#34D399',

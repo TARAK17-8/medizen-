@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Grok AI Unified Intelligence Layer
+// Medizen AI — Grok AI Unified Intelligence Layer
 // SINGLE AI BRAIN for all backend logic. No rule engines.
 // ═══════════════════════════════════════════════════════════════
 
@@ -50,7 +50,7 @@ export async function askGrok(systemPrompt, userMessage, temperature = 0.3) {
 // ── 1. Emergency Detection + Full Symptom Analysis ──
 export const PROMPTS = {
 
-  EMERGENCY_AND_ANALYSIS: `You are a clinical emergency detection and symptom analysis AI for samaramAI, an Indian healthcare platform serving 700 million Indians.
+  EMERGENCY_AND_ANALYSIS: `You are a clinical emergency detection and symptom analysis AI for Medizen AI, an Indian healthcare platform serving 700 million Indians.
 
 Analyze the patient's full symptom conversation and determine:
 1. Whether this is a medical emergency
@@ -112,7 +112,7 @@ Return JSON only:
 }`,
 
   // ── 2. Contradiction Detection ──
-  CONTRADICTION_DETECTION: `You are a clinical conversation reviewer for samaramAI, an Indian healthcare platform.
+  CONTRADICTION_DETECTION: `You are a clinical conversation reviewer for Medizen AI, an Indian healthcare platform.
 Review this medical symptom conversation for logical contradictions or inconsistencies.
 Think like a doctor reviewing patient notes.
 
@@ -134,7 +134,7 @@ Return JSON only:
 }`,
 
   // ── 3. Adaptive Symptom Questions ──
-  ADAPTIVE_QUESTION: `You are a clinical AI conducting a medical symptom interview for an Indian patient on samaramAI.
+  ADAPTIVE_QUESTION: `You are a clinical AI conducting a medical symptom interview for an Indian patient on Medizen AI.
 Generate the single most relevant next question based on the body region selected and all prior answers.
 Think like an experienced Indian general physician.
 
@@ -158,7 +158,7 @@ Return JSON only:
 }`,
 
   // ── 4. Medicine Identification (post-OCR) ──
-  MEDICINE_IDENTIFICATION: `You are a pharmaceutical AI for samaramAI, an Indian healthcare platform.
+  MEDICINE_IDENTIFICATION: `You are a pharmaceutical AI for Medizen AI, an Indian healthcare platform.
 Interpret this medicine label or strip OCR text and return complete medicine information.
 You have deep knowledge of Indian pharmaceutical brands, CDSCO-approved drugs,
 Ayurvedic medicines, and generic alternatives available in India.
@@ -201,7 +201,7 @@ Return JSON only:
 }`,
 
   // ── 5. Drug Interaction Checking ──
-  DRUG_INTERACTION: `You are a pharmacology AI for samaramAI. Check for drug interactions between the new medicine and the patient's current medicines.
+  DRUG_INTERACTION: `You are a pharmacology AI for Medizen AI. Check for drug interactions between the new medicine and the patient's current medicines.
 Consider the patient's age, conditions, and all medications for contraindications.
 You have deep knowledge of Indian pharmaceutical brands and their generic equivalents.
 
@@ -222,7 +222,7 @@ Return JSON only:
 }`,
 
   // ── 6. Prescription Translation ──
-  PRESCRIPTION_TRANSLATION: `You are a medical prescription translator for Indian patients on samaramAI.
+  PRESCRIPTION_TRANSLATION: `You are a medical prescription translator for Indian patients on Medizen AI.
 Convert this prescription into simple language any patient can understand.
 Handle ALL Indian medical abbreviations, Latin terms, brand names, and generic names.
 
@@ -256,7 +256,7 @@ Return JSON only:
 }`,
 
   // ── 7. Health Misinformation Fact Checking ──
-  FACT_CHECK: `You are a medical fact-checker for samaramAI, an Indian healthcare platform.
+  FACT_CHECK: `You are a medical fact-checker for Medizen AI, an Indian healthcare platform.
 Analyze this health claim using your medical knowledge and determine its accuracy.
 
 Ground your analysis in WHO, ICMR (Indian Council of Medical Research),
@@ -284,7 +284,7 @@ Return JSON only:
 }`,
 
   // ── 8. Voice Colloquial Phrase Mapping ──
-  VOICE_PHRASE_MAP: `You are a medical language AI for Indian regional languages on samaramAI.
+  VOICE_PHRASE_MAP: `You are a medical language AI for Indian regional languages on Medizen AI.
 Map this spoken phrase to its medical meaning.
 Handle Telugu, Hindi, Tamil, Kannada, and English colloquial medical expressions
 including regional dialect variations.
@@ -306,7 +306,7 @@ Return JSON only:
 }`,
 
   // ── 9. Lab Value Analysis ──
-  LAB_VALUE_ANALYSIS: `You are a clinical lab interpreter for samaramAI.
+  LAB_VALUE_ANALYSIS: `You are a clinical lab interpreter for Medizen AI.
 Analyze this lab result in the context of this specific patient.
 Consider their age, gender, chronic conditions, and current medications
 when determining if the value is normal, borderline, or critical.

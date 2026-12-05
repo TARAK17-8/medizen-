@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — "Why samaramAI Exists" Section
+// Medizen AI — "Why Medizen AI Exists" Section
 // Dark cinematic section — documentary moment
 // ═══════════════════════════════════════════════════════════════
 

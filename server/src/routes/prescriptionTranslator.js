@@ -1,55 +1,16 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Prescription Translator Routes (Groq AI)
-// Pipeline: Image → Google Vision OCR → Groq Cleanup →
-//           Groq Translation + Explanation + Medicine Table
+// Medizen AI — Prescription Translator Routes (Groq AI)
+// Prescription images are analyzed directly by Groq's vision model.
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';
-import { extractTextFromImage } from '../services/visionService.js';
-import { askGroqWithFallback, PROMPTS } from '../services/groqService.js';
+import { validateImageInput } from '../services/imageInput.js';
+import { askGroqWithVision, getGroqErrorMessage, PROMPTS } from '../services/groqService.js';
 
 export const prescriptionTranslatorRouter = Router();
 
-// ── Allowed MIME types ──
-const ALLOWED_MIME_PREFIXES = ['image/jpeg', 'image/png', 'image/webp'];
-const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-
-/**
- * Validate base64 image data.
- * Returns { valid, error } object.
- */
-function validateImage(imageData) {
-  if (!imageData || typeof imageData !== 'string') {
-    return { valid: false, error: 'Image data is required' };
-  }
-
-  // Check if base64 string is too large (~10MB limit for decoded)
-  const estimatedSize = (imageData.length * 3) / 4;
-  if (estimatedSize > MAX_IMAGE_SIZE_BYTES) {
-    return { valid: false, error: 'Image file is too large. Maximum size is 10MB.' };
-  }
-
-  // Basic base64 format validation
-  if (imageData.length < 100) {
-    return { valid: false, error: 'Image data appears to be corrupted or empty.' };
-  }
-
-  return { valid: true };
-}
-
-/**
- * Sanitize user input text to prevent prompt injection.
- */
 function sanitizeInput(text) {
-  if (!text || typeof text !== 'string') return '';
-  // Remove potential prompt injection patterns
-  return text
-    .replace(/```/g, '')
-    .replace(/system:/gi, '')
-    .replace(/ignore previous/gi, '')
-    .replace(/forget all/gi, '')
-    .trim()
-    .slice(0, 500); // Limit language input length
+  return typeof text === 'string' ? text.trim().slice(0, 100) : '';
 }
 
 // ────────────────────────────────────────────────────────────
@@ -58,115 +19,105 @@ function sanitizeInput(text) {
 // ────────────────────────────────────────────────────────────
 prescriptionTranslatorRouter.post('/translate', async (req, res) => {
   try {
-    const { image, language, userProfile } = req.body;
-
-    // ── Step 0: Input Validation ──
-    const validation = validateImage(image);
-    if (!validation.valid) {
-      return res.status(400).json({
-        success: false,
-        error: validation.error,
-      });
+    const { image, imageMimeType, language, userProfile } = req.body;
+    const imageInput = validateImageInput(image, imageMimeType);
+    if (!imageInput.valid) {
+      return res.status(imageInput.status).json({ success: false, error: imageInput.error });
     }
 
     const targetLanguage = sanitizeInput(language) || 'English';
+    const chronicConditions = Array.isArray(userProfile?.chronicConditions)
+      ? userProfile.chronicConditions.filter((condition) => typeof condition === 'string').join(', ')
+      : '';
+    const patientAge = typeof userProfile?.age === 'number' ? userProfile.age : 'Unknown';
+    const visionResult = await askGroqWithVision(
+      PROMPTS.PRESCRIPTION_IMAGE_ANALYSIS,
+      `Read and analyze the attached prescription image directly.
 
-    // ── Step 1: Google Vision OCR ──
-    let ocrResult;
-    try {
-      ocrResult = await extractTextFromImage(image);
-    } catch (ocrError) {
-      console.error('[PrescriptionTranslator] Vision API Error:', ocrError.message);
-      return res.status(502).json({
-        success: false,
-        error: 'OCR service is temporarily unavailable. Please try again later.',
-        stage: 'ocr',
-      });
-    }
+Requested language for translated text and explanation: ${targetLanguage}
+Patient age, if provided: ${patientAge}
+Patient conditions, if provided: ${chronicConditions || 'None specified'}
 
-    if (!ocrResult.success || !ocrResult.fullText) {
+Do not fill gaps using patient context. Only extract information clearly supported by the image.`,
+      imageInput.imageData,
+      imageInput.mimeType,
+      0.1,
+    );
+
+    if (
+      visionResult.isReadable !== true ||
+      visionResult.isPrescription !== true ||
+      typeof visionResult.ocrText !== 'string' ||
+      !visionResult.ocrText.trim()
+    ) {
       return res.status(422).json({
         success: false,
-        error: 'Could not read text from the prescription image. Please try a clearer photo with good lighting.',
-        stage: 'ocr',
+        error: 'Could not clearly read this prescription. Please try a sharper, well-lit image with the full prescription in frame.',
       });
     }
 
-    const rawOcrText = ocrResult.fullText;
+    const medicineTable = (Array.isArray(visionResult.medicineTable) ? visionResult.medicineTable : [])
+      .filter((medicine) => medicine && typeof medicine === 'object')
+      .map((medicine) => ({
+        medicineName: typeof medicine.medicineName === 'string' ? medicine.medicineName : '',
+        dosage: medicine.dosage || 'Not specified in prescription',
+        frequency: medicine.frequency || 'Not specified in prescription',
+        duration: medicine.duration || 'Not specified in prescription',
+        specialInstructions: medicine.specialInstructions || 'Not specified in prescription',
+      }))
+      .filter((medicine) => medicine.medicineName);
+    const patientName = typeof visionResult.patientName === 'string' ? visionResult.patientName : '';
+    const doctorName = typeof visionResult.doctorName === 'string' ? visionResult.doctorName : '';
+    const prescriptionDate = typeof visionResult.prescriptionDate === 'string' ? visionResult.prescriptionDate : '';
+    const details = [
+      patientName && `Patient name: ${patientName}`,
+      doctorName && `Doctor name: ${doctorName}`,
+      prescriptionDate && `Prescription date: ${prescriptionDate}`,
+    ].filter(Boolean);
+    const confidence = ['high', 'medium', 'low'].includes((visionResult.confidence || '').toLowerCase())
+      ? visionResult.confidence.toLowerCase()
+      : 'low';
+    const confidenceScore = Number.isFinite(visionResult.confidenceScore)
+      ? Math.max(0, Math.min(100, visionResult.confidenceScore))
+      : 0;
 
-    // ── Step 2: Groq AI — OCR Cleanup ──
-    let cleanupResult;
-    try {
-      const cleanupMessage = `Raw OCR text from prescription image:\n\n"${rawOcrText}"\n\nClean up this OCR text while preserving all medical content exactly.`;
-      cleanupResult = await askGroqWithFallback(PROMPTS.PRESCRIPTION_OCR_CLEANUP, cleanupMessage, 0.1);
-    } catch (cleanupError) {
-      console.error('[PrescriptionTranslator] Cleanup Error:', cleanupError.message);
-      // If cleanup fails, proceed with raw OCR text
-      cleanupResult = {
-        cleanedText: rawOcrText,
-        confidence: 'low',
-        confidenceScore: 30,
-        unclearSections: [],
-        detectedLanguage: 'Unknown',
-        preservedElements: {
-          medicineNames: [],
-          dosages: [],
-          doctorName: null,
-          hospitalName: null,
-          dates: [],
-        },
-      };
-    }
-
-    const cleanedText = cleanupResult.cleanedText || rawOcrText;
-
-    // ── Step 3: Groq AI — Translation + Explanation + Medicine Table ──
-    let translationResult;
-    try {
-      const translationMessage = `Prescription text (cleaned OCR):\n\n"${cleanedText}"\n\nTarget language: ${targetLanguage}\nPatient age: ${userProfile?.age || 'Unknown'}\nPatient conditions: ${userProfile?.chronicConditions?.join(', ') || 'None specified'}\n\nTranslate this prescription into ${targetLanguage}, generate a patient-friendly explanation, and extract the medicine table.`;
-
-      translationResult = await askGroqWithFallback(PROMPTS.PRESCRIPTION_FULL_TRANSLATION, translationMessage, 0.2);
-    } catch (translationError) {
-      console.error('[PrescriptionTranslator] Translation Error:', translationError.message);
-      return res.status(502).json({
-        success: false,
-        error: 'Translation service is temporarily unavailable. Please try again.',
-        stage: 'translation',
-      });
-    }
-
-    // ── Step 4: Assemble Response ──
     const response = {
-      ocrText: rawOcrText,
-      cleanedText: cleanedText,
-      translatedText: translationResult.translatedText || cleanedText,
-      explanation: translationResult.explanation || '',
-      medicineTable: (translationResult.medicineTable || []).map((m) => ({
-        medicineName: m.medicineName || 'Unknown',
-        dosage: m.dosage || 'Not specified in prescription',
-        frequency: m.frequency || 'Not specified in prescription',
-        duration: m.duration || 'Not specified in prescription',
-        specialInstructions: m.specialInstructions || 'Not specified in prescription',
-      })),
-      generalInstructions: translationResult.generalInstructions || null,
-      followUpNote: translationResult.followUpNote || null,
-      confidence: (['high', 'medium', 'low'].includes((cleanupResult.confidence || '').toLowerCase()))
-        ? cleanupResult.confidence.toLowerCase()
-        : 'medium',
-      confidenceScore: typeof cleanupResult.confidenceScore === 'number' ? cleanupResult.confidenceScore : 50,
-      unclearSections: cleanupResult.unclearSections || [],
-      detectedLanguage: cleanupResult.detectedLanguage || 'Unknown',
-      preservedElements: cleanupResult.preservedElements || {},
-      targetLanguage: targetLanguage,
+      ocrText: visionResult.ocrText,
+      cleanedText: typeof visionResult.cleanedText === 'string' ? visionResult.cleanedText : visionResult.ocrText,
+      translatedText: typeof visionResult.translatedText === 'string' ? visionResult.translatedText : '',
+      explanation: [...details, visionResult.explanation].filter((value) => typeof value === 'string' && value).join('\n\n'),
+      patientName,
+      doctorName,
+      prescriptionDate,
+      medicineTable,
+      generalInstructions: typeof visionResult.generalInstructions === 'string' && visionResult.generalInstructions
+        ? visionResult.generalInstructions
+        : null,
+      followUpNote: typeof visionResult.followUpNote === 'string' && visionResult.followUpNote
+        ? visionResult.followUpNote
+        : null,
+      confidence,
+      confidenceScore,
+      unclearSections: Array.isArray(visionResult.unclearSections) ? visionResult.unclearSections : [],
+      detectedLanguage: typeof visionResult.detectedLanguage === 'string' ? visionResult.detectedLanguage : '',
+      preservedElements: {
+        patientName: patientName || null,
+        medicineNames: medicineTable.map((medicine) => medicine.medicineName),
+        dosages: medicineTable.map((medicine) => medicine.dosage).filter((dosage) => dosage !== 'Not specified in prescription'),
+        doctorName: doctorName || null,
+        hospitalName: null,
+        dates: prescriptionDate ? [prescriptionDate] : [],
+      },
+      targetLanguage,
       safetyNotice: 'AI-generated translation. Please verify all prescription details with a qualified healthcare professional before taking any medication.',
     };
 
     res.json({ success: true, data: response });
   } catch (error) {
     console.error('[PrescriptionTranslator] Unexpected Error:', error.message);
-    res.status(500).json({
+    res.status(error?.status === 429 ? 503 : 502).json({
       success: false,
-      error: 'Prescription translation failed. Please try again.',
+      error: getGroqErrorMessage(error),
     });
   }
 });

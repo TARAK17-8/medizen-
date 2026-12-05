@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Kannada Translations (ಕನ್ನಡ)
+// Medizen AI — Kannada Translations (ಕನ್ನಡ)
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKeys } from './types';
@@ -101,7 +101,7 @@ const kn: TranslationKeys = {
   'auth.statLanguages': 'ಭಾಷೆಗಳು',
   'auth.statAvailable': '24/7 ಲಭ್ಯ',
 
-  'onboarding.welcome': 'samaramAI ಗೆ ಸ್ವಾಗತ',
+  'onboarding.welcome': 'Medizen AI ಗೆ ಸ್ವಾಗತ',
   'onboarding.letsSetup': 'ನಿಮ್ಮ ಆರೋಗ್ಯ ಪ್ರೊಫೈಲ್ ಸೆಟಪ್ ಮಾಡೋಣ',
   'onboarding.howOld': 'ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?',
   'onboarding.enterAge': 'ನಿಮ್ಮ ವಯಸ್ಸು ನಮೂದಿಸಿ',
@@ -260,7 +260,7 @@ const kn: TranslationKeys = {
   'health.analyzing': 'ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...',
 
   'ai.title': 'AI ಆರೋಗ್ಯ ಸಹಾಯಕ',
-  'ai.greeting': 'ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ samaramAI ಆರೋಗ್ಯ ಸಹಾಯಕ. ಆರೋಗ್ಯ, ಔಷಧಿಗಳು ಅಥವಾ ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ಏನಾದರೂ ಕೇಳಿ.',
+  'ai.greeting': 'ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ Medizen AI ಆರೋಗ್ಯ ಸಹಾಯಕ. ಆರೋಗ್ಯ, ಔಷಧಿಗಳು ಅಥವಾ ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ಏನಾದರೂ ಕೇಳಿ.',
   'ai.placeholder': 'ಆರೋಗ್ಯ, ಔಷಧಿಗಳು, ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ಕೇಳಿ...',
   'ai.connectionError': 'ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   'ai.thinking': 'ಯೋಚಿಸುತ್ತಿದೆ...',
@@ -269,7 +269,7 @@ const kn: TranslationKeys = {
   'ai.suggestedQuestions': 'ಸೂಚಿಸಿದ ಪ್ರಶ್ನೆಗಳು',
 
   'dashboard.welcome': 'ಸ್ವಾಗತ',
-  'dashboard.welcomeTo': 'samaramAI',
+  'dashboard.welcomeTo': 'Medizen AI',
   'dashboard.comingPhase2': 'ನಿಮ್ಮ ಆರೋಗ್ಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಹಂತ 2 ರಲ್ಲಿ ಬರುತ್ತಿದೆ. ಈಗ ಈ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ:',
   'dashboard.exploreFeatures': 'ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ',
   'dashboard.checkSymptoms': 'ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ',
@@ -291,10 +291,10 @@ const kn: TranslationKeys = {
   'footer.termsOfService': 'ಸೇವಾ ನಿಯಮಗಳು',
   'footer.contactUs': 'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ',
   'footer.medicalDisclaimer': 'ವೈದ್ಯಕೀಯ ಹಕ್ಕು ನಿರಾಕರಣೆ:',
-  'footer.disclaimerText': 'samaramAI ಶೈಕ್ಷಣಿಕ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಮಾತ್ರ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ ಮತ್ತು ಇದು ವೃತ್ತಿಪರ ವೈದ್ಯಕೀಯ ಸಲಹೆ, ರೋಗನಿರ್ಣಯ ಅಥವಾ ಚಿಕಿತ್ಸೆಗೆ ಬದಲಿಯಲ್ಲ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ, ತಕ್ಷಣ 108 (ಭಾರತ) ಗೆ ಕರೆ ಮಾಡಿ.',
-  'footer.copyright': '© {{year}} samaramAI. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಭಾರತಕ್ಕಾಗಿ ❤️ ನಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ.',
+  'footer.disclaimerText': 'Medizen AI ಶೈಕ್ಷಣಿಕ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಮಾತ್ರ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ ಮತ್ತು ಇದು ವೃತ್ತಿಪರ ವೈದ್ಯಕೀಯ ಸಲಹೆ, ರೋಗನಿರ್ಣಯ ಅಥವಾ ಚಿಕಿತ್ಸೆಗೆ ಬದಲಿಯಲ್ಲ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ, ತಕ್ಷಣ 108 (ಭಾರತ) ಗೆ ಕರೆ ಮಾಡಿ.',
+  'footer.copyright': '© {{year}} Medizen AI. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಭಾರತಕ್ಕಾಗಿ ❤️ ನಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ.',
 
-  'landing.whyExists': 'samaramAI ಏಕೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ',
+  'landing.whyExists': 'Medizen AI ಏಕೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ',
   'landing.whySubtext': 'ಭಾರತದಲ್ಲಿ 1,445 ಜನರಿಗೆ 1 ವೈದ್ಯರಿದ್ದಾರೆ. ಹೆಚ್ಚಿನ ಕುಟುಂಬಗಳು ವಿಶ್ವಾಸಾರ್ಹ ಮಾರ್ಗದರ್ಶನವಿಲ್ಲದೆ ಆರೋಗ್ಯ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. ನಾವು ಅದನ್ನು ಬದಲಾಯಿಸುತ್ತಿದ್ದೇವೆ.',
   'landing.stat1Value': '700M+',
   'landing.stat1Label': 'ಸುಲಭ ಆರೋಗ್ಯ ಸೇವೆ ಇಲ್ಲದ ಭಾರತೀಯರು',
@@ -316,7 +316,7 @@ const kn: TranslationKeys = {
   'landing.trustDesc': 'ವೈದ್ಯಕೀಯ-ಗ್ರೇಡ್ ತಂತ್ರಜ್ಞಾನ. ಡೇಟಾ ಮಾರಾಟವಿಲ್ಲ. ಸ್ಪ್ಯಾಮ್ ಇಲ್ಲ. ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿ ನಿಮ್ಮದೇ.',
   'landing.testimonialTitle': 'ಇಡೀ ಭಾರತದ ಕುಟುಂಬಗಳ ನಂಬಿಕೆ',
   'landing.finalCtaTitle': 'ನಿಮ್ಮ ಕುಟುಂಬದ ಆರೋಗ್ಯವನ್ನು ರಕ್ಷಿಸಲು ಸಿದ್ಧರಿದ್ದೀರಾ?',
-  'landing.finalCtaDesc': 'ಸ್ಮಾರ್ಟ್ ಆರೋಗ್ಯ ನಿರ್ಧಾರಗಳಿಗಾಗಿ samaramAI ಬಳಸುತ್ತಿರುವ ಸಾವಿರಾರು ಭಾರತೀಯ ಕುಟುಂಬಗಳೊಂದಿಗೆ ಸೇರಿ.',
+  'landing.finalCtaDesc': 'ಸ್ಮಾರ್ಟ್ ಆರೋಗ್ಯ ನಿರ್ಧಾರಗಳಿಗಾಗಿ Medizen AI ಬಳಸುತ್ತಿರುವ ಸಾವಿರಾರು ಭಾರತೀಯ ಕುಟುಂಬಗಳೊಂದಿಗೆ ಸೇರಿ.',
   'landing.finalCtaButton': 'ಉಚಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ — ಕಾರ್ಡ್ ಅಗತ್ಯವಿಲ್ಲ',
 
   'langSelector.title': 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',

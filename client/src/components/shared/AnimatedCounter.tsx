@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Animated Counter (counts up on viewport entry)
+// Medizen AI — Animated Counter (counts up on viewport entry)
 // ═══════════════════════════════════════════════════════════════
 
 import { useEffect, useRef, useState, memo } from 'react';

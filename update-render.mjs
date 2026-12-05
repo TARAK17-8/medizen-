@@ -4,7 +4,6 @@ const SERVICE_ID = "srv-d8rbpofavr4c73ece4c0";
 const envVars = [
   { key: "CLIENT_URL", value: "https://samaramai.web.app" },
   { key: "GROQ_API_KEY", value: "your_groq_api_key" },
-  { key: "GOOGLE_CLOUD_API_KEY", value: "AIzaSyBGvgNLbLHLRgDYR5ETyCLFlD5tnup6l7A" },
   { key: "CLOUDINARY_CLOUD_NAME", value: "drqdt85wr" },
   { key: "CLOUDINARY_API_KEY", value: "151742295125331" },
   { key: "CLOUDINARY_API_SECRET", value: "KCWQ32hDmwW6omQD2prMUKswISM" }

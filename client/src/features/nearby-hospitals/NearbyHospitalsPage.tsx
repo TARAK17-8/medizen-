@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Nearby Hospitals Page with Leaflet Maps
+// Medizen AI — Nearby Hospitals Page with Leaflet Maps
 // Real-time GPS-based hospital finder using Overpass API & OSRM
 // ═══════════════════════════════════════════════════════════════
 

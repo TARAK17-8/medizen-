@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Premium Anatomical Body Diagram SVG
+// Medizen AI — Premium Anatomical Body Diagram SVG
 // 18 clickable regions, circulatory system, 3D shading
 // Front and Back views with smooth cross-fade
 // ═══════════════════════════════════════════════════════════════

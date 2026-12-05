@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Progressive Onboarding Flow (7 Steps)
+// Medizen AI — Progressive Onboarding Flow (7 Steps)
 // One screen per step. Never multiple fields simultaneously.
 // ═══════════════════════════════════════════════════════════════
 

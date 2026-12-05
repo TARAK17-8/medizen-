@@ -1,11 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Prescription Translation Routes (Groq AI)
-// Google Vision OCR → Groq AI interpretation
+// Medizen AI — Prescription Translation Routes (Groq AI)
+// Image uploads are analyzed directly by Groq's vision model.
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';
-import { extractTextFromImage } from '../services/visionService.js';
-import { askGroq, PROMPTS } from '../services/groqService.js';
+import { validateImageInput } from '../services/imageInput.js';
+import { askGroq, askGroqWithVision, getGroqErrorMessage, PROMPTS } from '../services/groqService.js';
 
 export const prescriptionRouter = Router();
 
@@ -16,16 +16,38 @@ prescriptionRouter.post('/translate', async (req, res) => {
 
     let rawText = prescriptionText || '';
 
-    // If image provided, run OCR first
+    // Analyze image input directly; retain support for callers that send text.
     if (image && !rawText) {
-      const ocrResult = await extractTextFromImage(image);
-      if (!ocrResult.success || !ocrResult.fullText) {
+      const imageInput = validateImageInput(image, req.body.imageMimeType);
+      if (!imageInput.valid) {
+        return res.status(imageInput.status).json({ success: false, error: imageInput.error });
+      }
+
+      const visionResult = await askGroqWithVision(
+        PROMPTS.PRESCRIPTION_IMAGE_ANALYSIS,
+        `Read and translate the attached prescription image directly into ${language || 'English'}.
+Patient age: ${userProfile?.age || 'Unknown'}
+Patient conditions: ${(Array.isArray(userProfile?.chronicConditions) ? userProfile.chronicConditions : []).join(', ') || 'None specified'}
+Do not guess any unclear or missing prescription details.`,
+        imageInput.imageData,
+        imageInput.mimeType,
+        0.1,
+      );
+
+      if (visionResult.isReadable !== true || visionResult.isPrescription !== true) {
         return res.status(422).json({
           success: false,
-          error: 'Could not read the prescription. Please try a clearer photo or type the prescription details.',
+          error: 'Could not clearly read this prescription. Please try a sharper, well-lit image.',
         });
       }
-      rawText = ocrResult.fullText;
+
+      return res.json({
+        success: true,
+        data: {
+          ...visionResult,
+          safetyNotice: 'AI-generated interpretation. Verify all prescription details with a qualified healthcare professional.',
+        },
+      });
     }
 
     if (!rawText) {
@@ -47,9 +69,9 @@ Translate this prescription into simple, patient-friendly language.`;
     res.json({ success: true, data: result });
   } catch (error) {
     console.error('[Prescription/Translate]', error.message);
-    res.status(500).json({
+    res.status(error?.status === 429 ? 503 : 502).json({
       success: false,
-      error: 'Prescription translation failed. Please try again.',
+      error: getGroqErrorMessage(error),
     });
   }
 });

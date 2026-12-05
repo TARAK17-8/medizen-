@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Emergency Type Definitions
+// Medizen AI — Emergency Type Definitions
 // ═══════════════════════════════════════════════════════════════
 
 export interface EmergencyState {

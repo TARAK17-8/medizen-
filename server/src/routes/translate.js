@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — UI Translation Route
+// Medizen AI — UI Translation Route
 // Dynamically translates UI keys to requested languages via Groq.
 // ═══════════════════════════════════════════════════════════════
 

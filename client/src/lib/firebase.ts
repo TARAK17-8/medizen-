@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Firebase Client Configuration
+// Medizen AI — Firebase Client Configuration
 // ═══════════════════════════════════════════════════════════════
 
 import { initializeApp } from 'firebase/app';

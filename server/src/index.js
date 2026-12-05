@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Express Server (Groq AI Intelligence Layer)
+// Medizen AI — Express Server (Groq AI Intelligence Layer)
 // Every backend decision flows through Groq AI.
 // ═══════════════════════════════════════════════════════════════
 
@@ -59,6 +59,17 @@ app.use('/api/', limiter);
 
 import { requestContext } from './services/groqService.js';
 
+// Image payloads are base64-encoded, so they need more request space than the
+// 10MB decoded image limit. Keep the larger parser limited to scan endpoints.
+app.use(
+  [
+    '/api/medicine/scan',
+    '/api/prescription-translator/translate',
+    '/api/prescription/translate',
+  ],
+  express.json({ limit: '14mb' }),
+);
+
 // ── Body Parsing & Context ──
 app.use(express.json({ limit: '10mb' }));
 
@@ -75,7 +86,7 @@ app.get('/api/health', (_req, res) => {
     status: 'ok',
     timestamp: new Date().toISOString(),
     version: '2.1.0',
-    intelligence: `Groq AI (${process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'})`,
+    intelligence: `Groq AI (${process.env.GROQ_MODEL || 'openai/gpt-oss-120b'})`,
     endpoints: [
       'POST /api/symptom/question',
       'POST /api/symptom/analyze',
@@ -114,6 +125,12 @@ app.use('/api/translate', translateRouter);
 // ── Global Error Handler ──
 app.use((err, _req, res, _next) => {
   console.error('Server Error:', err);
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({
+      success: false,
+      error: 'Request is too large. Image uploads must be 10MB or smaller.',
+    });
+  }
   res.status(err.status || 500).json({
     success: false,
     error: process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message,
@@ -122,11 +139,11 @@ app.use((err, _req, res, _next) => {
 
 // ── Start Server / Export Function ──
 import { onRequest } from "firebase-functions/v2/https";
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 console.log(`
 ╔══════════════════════════════════════════════════╗
-║  samaramAI API Server v2.1                      ║
+║  Medizen AI API Server v2.1                      ║
 ║  Intelligence: Groq AI (${MODEL})    ║
 ║  Mode: Firebase Cloud Functions                 ║
 ╚══════════════════════════════════════════════════╝

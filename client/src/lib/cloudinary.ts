@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Cloudinary Upload Service
+// Medizen AI — Cloudinary Upload Service
 // ═══════════════════════════════════════════════════════════════
 
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;

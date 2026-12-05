@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Tamil Translations (தமிழ்)
+// Medizen AI — Tamil Translations (தமிழ்)
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKeys } from './types';
@@ -101,7 +101,7 @@ const ta: TranslationKeys = {
   'auth.statLanguages': 'மொழிகள்',
   'auth.statAvailable': '24/7 கிடைக்கும்',
 
-  'onboarding.welcome': 'samaramAI க்கு வரவேற்கிறோம்',
+  'onboarding.welcome': 'Medizen AI க்கு வரவேற்கிறோம்',
   'onboarding.letsSetup': 'உங்கள் சுகாதார சுயவிவரத்தை அமைக்கலாம்',
   'onboarding.howOld': 'உங்கள் வயது என்ன?',
   'onboarding.enterAge': 'உங்கள் வயதை உள்ளிடவும்',
@@ -241,7 +241,7 @@ const ta: TranslationKeys = {
   'health.analyzing': 'பகுப்பாய்வு செய்கிறது...',
 
   'ai.title': 'AI சுகாதார உதவியாளர்',
-  'ai.greeting': 'வணக்கம்! நான் உங்கள் samaramAI சுகாதார உதவியாளர். சுகாதாரம், மருந்துகள் அல்லது அறிகுறிகள் பற்றி எதையும் கேளுங்கள்.',
+  'ai.greeting': 'வணக்கம்! நான் உங்கள் Medizen AI சுகாதார உதவியாளர். சுகாதாரம், மருந்துகள் அல்லது அறிகுறிகள் பற்றி எதையும் கேளுங்கள்.',
   'ai.placeholder': 'சுகாதாரம், மருந்துகள், அறிகுறிகள் பற்றி கேளுங்கள்...',
   'ai.connectionError': 'இணைக்க முடியவில்லை. உங்கள் இணையத்தை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
   'ai.thinking': 'யோசிக்கிறது...',
@@ -250,7 +250,7 @@ const ta: TranslationKeys = {
   'ai.suggestedQuestions': 'பரிந்துரைக்கப்பட்ட கேள்விகள்',
 
   'dashboard.welcome': 'வரவேற்கிறோம்',
-  'dashboard.welcomeTo': 'samaramAI',
+  'dashboard.welcomeTo': 'Medizen AI',
   'dashboard.comingPhase2': 'உங்கள் சுகாதார டாஷ்போர்டு கட்டம் 2 இல் வருகிறது. இப்போது இந்த அம்சங்களை ஆராயுங்கள்:',
   'dashboard.exploreFeatures': 'அம்சங்களை ஆராயுங்கள்',
   'dashboard.checkSymptoms': 'அறிகுறிகளை சோதி',
@@ -272,10 +272,10 @@ const ta: TranslationKeys = {
   'footer.termsOfService': 'சேவை விதிமுறைகள்',
   'footer.contactUs': 'எங்களை தொடர்பு கொள்ளுங்கள்',
   'footer.medicalDisclaimer': 'மருத்துவ மறுப்பு:',
-  'footer.disclaimerText': 'samaramAI கல்வி நோக்கங்களுக்காக மட்டுமே சுகாதார தகவலை வழங்குகிறது மற்றும் இது தொழில்முறை மருத்துவ ஆலோசனை, நோயறிதல் அல்லது சிகிச்சைக்கு மாற்றாக இல்லை. அவசர நிலையில், உடனடியாக 108 (இந்தியா) அழைக்கவும்.',
-  'footer.copyright': '© {{year}} samaramAI. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. இந்தியாவுக்காக ❤️ உடன் உருவாக்கப்பட்டது.',
+  'footer.disclaimerText': 'Medizen AI கல்வி நோக்கங்களுக்காக மட்டுமே சுகாதார தகவலை வழங்குகிறது மற்றும் இது தொழில்முறை மருத்துவ ஆலோசனை, நோயறிதல் அல்லது சிகிச்சைக்கு மாற்றாக இல்லை. அவசர நிலையில், உடனடியாக 108 (இந்தியா) அழைக்கவும்.',
+  'footer.copyright': '© {{year}} Medizen AI. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. இந்தியாவுக்காக ❤️ உடன் உருவாக்கப்பட்டது.',
 
-  'landing.whyExists': 'samaramAI ஏன் உள்ளது',
+  'landing.whyExists': 'Medizen AI ஏன் உள்ளது',
   'landing.whySubtext': 'இந்தியாவில் 1,445 பேருக்கு 1 மருத்துவர் உள்ளார். பெரும்பாலான குடும்பங்கள் நம்பகமான வழிகாட்டுதல் இல்லாமல் சுகாதார முடிவுகளை எடுக்கின்றன. நாங்கள் அதை மாற்றுகிறோம்.',
   'landing.stat1Value': '700M+',
   'landing.stat1Label': 'எளிதான சுகாதார அணுகல் இல்லாத இந்தியர்கள்',
@@ -297,7 +297,7 @@ const ta: TranslationKeys = {
   'landing.trustDesc': 'மருத்துவ-தர தொழில்நுட்பம். தரவு விற்பனை இல்லை. ஸ்பேம் இல்லை. உங்கள் சுகாதார தகவல் உங்களுடையது.',
   'landing.testimonialTitle': 'இந்தியா முழுவதும் குடும்பங்களின் நம்பிக்கை',
   'landing.finalCtaTitle': 'உங்கள் குடும்பத்தின் சுகாதாரத்தைப் பாதுகாக்க தயாரா?',
-  'landing.finalCtaDesc': 'சிறந்த சுகாதார முடிவுகளுக்கு samaramAI பயன்படுத்தும் ஆயிரக்கணக்கான இந்திய குடும்பங்களுடன் சேருங்கள்.',
+  'landing.finalCtaDesc': 'சிறந்த சுகாதார முடிவுகளுக்கு Medizen AI பயன்படுத்தும் ஆயிரக்கணக்கான இந்திய குடும்பங்களுடன் சேருங்கள்.',
   'landing.finalCtaButton': 'இலவசமாக தொடங்குங்கள் — கார்டு தேவையில்லை',
 
   'langSelector.title': 'மொழி தேர்ந்தெடுக்கவும்',

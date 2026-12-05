@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Transcription Route
+// Medizen AI — Voice Transcription Route
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';

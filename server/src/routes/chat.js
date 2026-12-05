@@ -1,10 +1,10 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — AI Health Chat Routes (Groq AI)
+// Medizen AI — AI Health Chat Routes (Groq AI)
 // General-purpose health assistant with conversation memory
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';
-import { chatGroq, PROMPTS } from '../services/groqService.js';
+import { chatGroq, getGroqErrorMessage, PROMPTS } from '../services/groqService.js';
 import { voiceSessionService } from '../services/voiceSession.js';
 
 export const chatRouter = Router();
@@ -14,7 +14,7 @@ chatRouter.post('/', async (req, res) => {
   try {
     const { message, conversationHistory, hospitalContext, isVoiceInteraction } = req.body;
 
-    if (!message || message.trim().length < 1) {
+    if (typeof message !== 'string' || message.trim().length < 1) {
       return res.status(400).json({
         success: false,
         error: 'Please provide a message.',
@@ -57,10 +57,10 @@ chatRouter.post('/', async (req, res) => {
       },
     });
   } catch (error) {
-    console.error('[Chat]', error.message);
+    console.error('[Chat]', error.status || error.code || error.message);
     res.status(500).json({
       success: false,
-      error: 'Chat failed. Please try again.',
+      error: getGroqErrorMessage(error),
     });
   }
 });

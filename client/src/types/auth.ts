@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Auth Type Definitions
+// Medizen AI — Auth Type Definitions
 // ═══════════════════════════════════════════════════════════════
 
 export interface LoginCredentials {

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Landing Page Orchestrator
+// Medizen AI — Landing Page Orchestrator
 // Assembles all 11 sections with Lenis smooth scroll
 // ═══════════════════════════════════════════════════════════════
 
@@ -22,7 +22,7 @@ export default function LandingPage() {
       {/* Section 01 — Cinematic Hero */}
       <HeroSection />
 
-      {/* Section 02 — Why samaramAI Exists */}
+      {/* Section 02 — Why Medizen AI Exists */}
       <WhySection />
 
       {/* Sections 03 — Features Showcase (6 features) */}

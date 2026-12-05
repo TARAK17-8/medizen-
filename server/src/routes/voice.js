@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Phrase Mapping Routes (Groq AI)
+// Medizen AI — Voice Phrase Mapping Routes (Groq AI)
 // Maps colloquial Indian medical phrases to clinical terms
 // ═══════════════════════════════════════════════════════════════
 

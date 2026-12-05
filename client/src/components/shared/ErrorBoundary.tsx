@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Global Error Boundary
+// Medizen AI — Global Error Boundary
 // Catches React render errors and shows a recovery UI instead
 // of a blank white screen.
 // ═══════════════════════════════════════════════════════════════

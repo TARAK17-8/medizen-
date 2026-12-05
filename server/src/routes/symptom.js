@@ -1,10 +1,10 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Symptom Routes (Groq AI Intelligence)
+// Medizen AI — Symptom Routes (Groq AI Intelligence)
 // NO rule engines. Every decision is Groq AI.
 // ═══════════════════════════════════════════════════════════════
 
 import { Router } from 'express';
-import { askGroq, PROMPTS } from '../services/groqService.js';
+import { askGroq, getGroqErrorMessage, PROMPTS } from '../services/groqService.js';
 
 export const symptomRouter = Router();
 
@@ -60,10 +60,10 @@ Generate the next follow-up question.`;
       },
     });
   } catch (error) {
-    console.error('[Symptom/Question]', error.message);
+    console.error('[Symptom/Question]', error.status || error.code || error.message);
     res.status(500).json({
       success: false,
-      error: 'Failed to generate question. Please try again.',
+      error: getGroqErrorMessage(error),
     });
   }
 });
@@ -76,10 +76,16 @@ symptomRouter.post('/analyze', async (req, res) => {
   try {
     const { selectedRegion, conversationHistory, severity, userProfile } = req.body;
 
-    if (!selectedRegion || !conversationHistory || !severity) {
+    if (
+      typeof selectedRegion !== 'string' ||
+      !selectedRegion.trim() ||
+      !Array.isArray(conversationHistory) ||
+      conversationHistory.length === 0 ||
+      !severity
+    ) {
       return res.status(400).json({
         success: false,
-        error: 'selectedRegion, conversationHistory, and severity are required',
+        error: 'selectedRegion, symptom answers, and severity are required',
       });
     }
 
@@ -96,23 +102,32 @@ Self-reported Severity: ${severity}
 Full Symptom Conversation:
 ${conversationHistory.map((qa) => `Q: ${qa.question}\nA: ${qa.answer}`).join('\n\n')}
 
-Analyze these symptoms. Determine if this is an emergency, identify likely conditions, and provide next steps.`;
+Analyze these symptoms. Identify possible causes without diagnosing or claiming certainty. Assess emergency risk, urgency, practical recommendations, precautions, and when to seek medical care.`;
 
     const analysis = await askGroq(PROMPTS.EMERGENCY_AND_ANALYSIS, userMessage, 0.2);
 
     // Normalize the response to match what the frontend expects
+    if (
+      typeof analysis.isEmergency !== 'boolean' ||
+      !Array.isArray(analysis.conditions) ||
+      !Array.isArray(analysis.nextSteps) ||
+      !['low', 'medium', 'high', 'emergency'].includes(analysis.urgencyLevel)
+    ) {
+      throw new Error('Groq returned an incomplete symptom analysis.');
+    }
+
     const normalizedAnalysis = {
-      isEmergency: analysis.isEmergency || false,
-      lowConfidence: analysis.lowConfidence || false,
-      conditions: (analysis.conditions || []).map((c) => ({
+      isEmergency: analysis.isEmergency,
+      lowConfidence: analysis.lowConfidence === true,
+      conditions: analysis.conditions.map((c) => ({
         name: c.name,
         plainName: c.plainName,
         confidence: c.confidence,
         description: c.description,
       })),
-      urgencyLevel: analysis.urgencyLevel === 'emergency' ? 'high' : (analysis.urgencyLevel || 'low'),
-      nextSteps: analysis.nextSteps || [],
-      disclaimer: analysis.disclaimer || 'This is an AI-generated health assessment and not a medical diagnosis. Always consult a qualified healthcare professional.',
+      urgencyLevel: analysis.urgencyLevel === 'emergency' ? 'high' : analysis.urgencyLevel,
+      nextSteps: analysis.nextSteps,
+      disclaimer: analysis.disclaimer || 'This is AI-generated information, not a medical diagnosis. Consult a qualified healthcare professional.',
     };
 
     // If emergency, add emergency-specific fields
@@ -123,10 +138,10 @@ Analyze these symptoms. Determine if this is an emergency, identify likely condi
 
     res.json({ success: true, data: normalizedAnalysis });
   } catch (error) {
-    console.error('[Symptom/Analyze]', error.message);
+    console.error('[Symptom/Analyze]', error.status || error.code || error.message);
     res.status(500).json({
       success: false,
-      error: 'Analysis failed. Please try again.',
+      error: getGroqErrorMessage(error),
     });
   }
 });

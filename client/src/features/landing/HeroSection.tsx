@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Cinematic Hero Section
+// Medizen AI — Cinematic Hero Section
 // Three-Plane Composition: Atmosphere → Typography → Content
 // ═══════════════════════════════════════════════════════════════
 
@@ -88,7 +88,7 @@ export default function HeroSection() {
         <div className="film-grain" />
       </motion.div>
 
-      {/* ═══ PLANE 2 — Massive samaramAI Typography ═══ */}
+      {/* ═══ PLANE 2 — Massive Medizen AI Typography ═══ */}
       <motion.div
         style={{ y: isMobile ? 0 : midY }}
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
@@ -109,7 +109,7 @@ export default function HeroSection() {
             animation: 'breathe 8s ease-in-out infinite',
           }}
         >
-          samaramAI
+          Medizen AI
         </motion.h1>
       </motion.div>
 

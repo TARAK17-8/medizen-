@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Floating Glassmorphism Card
+// Medizen AI — Floating Glassmorphism Card
 // Independent sine-wave float, weightless drift
 // ═══════════════════════════════════════════════════════════════
 

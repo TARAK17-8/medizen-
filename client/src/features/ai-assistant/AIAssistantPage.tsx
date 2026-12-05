@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — AI Assistant (Chat Interface)
+// Medizen AI — AI Assistant (Chat Interface)
 // ChatGPT-style real-time voice chat
 // ═══════════════════════════════════════════════════════════════
 
@@ -7,6 +7,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Send, Mic, Bot, User, Sparkles } from 'lucide-react';
+import { isAxiosError } from 'axios';
 import api from '@/lib/api';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVoiceStore } from '@/stores/voiceStore';
@@ -26,10 +27,11 @@ export default function AIAssistantPage() {
   const { transcript, interimTranscript, state: voiceState, isContinuousMode, clearTranscript } = useVoiceStore();
   
   const [messages, setMessages] = useState<Message[]>([
-    { id: '0', role: 'assistant', content: 'Namaste! 🙏 I\'m your samaramAI health assistant. You can ask me anything about your health — symptoms, medicines, diet, or general wellness questions.\n\nHow can I help you today?', timestamp: new Date() },
+    { id: '0', role: 'assistant', content: 'Namaste! 🙏 I\'m your Medizen AI health assistant. You can ask me anything about your health — symptoms, medicines, diet, or general wellness questions.\n\nHow can I help you today?', timestamp: new Date() },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isSubmittingRef = useRef(false);
 
@@ -84,6 +86,7 @@ export default function AIAssistantPage() {
     const updatedMessages = [...messages, userMsg];
     setMessages(updatedMessages);
     setInput('');
+    setChatError(null);
     clearTranscript();
     setLoading(true);
 
@@ -134,18 +137,11 @@ export default function AIAssistantPage() {
         speechSynthesizer.speak(reply, language);
       }
       
-    } catch {
-      const errorReply = 'I\'m having trouble connecting right now. Please check your internet connection and try again.\n\nIn the meantime, you can try these features:\n• **Symptom Checker** — Describe your symptoms for AI analysis\n• **Medicine Scanner** — Scan a medicine strip for instant info\n• **Emergency Care** — Quick access to 108 and first aid guides';
-      setMessages((prev) => [...prev, {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: errorReply,
-        timestamp: new Date(),
-      }]);
-      
-      if (isVoice || isContinuousMode) {
-        speechSynthesizer.speak("I'm having trouble connecting right now. Please check your internet connection.", language);
-      }
+    } catch (requestError) {
+      const message = isAxiosError(requestError)
+        ? requestError.response?.data?.error
+        : requestError instanceof Error ? requestError.message : null;
+      setChatError(typeof message === 'string' ? message : 'The AI assistant could not respond. Please try again.');
     } finally {
       setLoading(false);
       isSubmittingRef.current = false;
@@ -234,6 +230,11 @@ export default function AIAssistantPage() {
 
       {/* Input */}
       <div style={{ padding: '1rem clamp(1.5rem, 5vw, 4rem)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        {chatError && (
+          <p role="alert" style={{ maxWidth: '700px', margin: '0 auto 0.75rem', color: 'var(--color-emergency)', fontSize: '0.85rem' }}>
+            {chatError}
+          </p>
+        )}
         <div className="flex gap-2" style={{ maxWidth: '700px', margin: '0 auto' }}>
           <button 
             onClick={() => {

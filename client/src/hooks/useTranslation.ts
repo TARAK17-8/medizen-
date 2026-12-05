@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — useTranslation Hook
+// Medizen AI — useTranslation Hook
 // ═══════════════════════════════════════════════════════════════
 
 import { useContext } from 'react';

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — i18n Lazy Loader & Cache Manager
+// Medizen AI — i18n Lazy Loader & Cache Manager
 // Only English is bundled. Other languages loaded on demand.
 // ═══════════════════════════════════════════════════════════════
 

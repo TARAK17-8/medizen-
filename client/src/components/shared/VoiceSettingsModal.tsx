@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Settings Modal
+// Medizen AI — Voice Settings Modal
 // ═══════════════════════════════════════════════════════════════
 
 import { motion, AnimatePresence } from 'framer-motion';

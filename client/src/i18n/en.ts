@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — English Translations (Master / Fallback)
+// Medizen AI — English Translations (Master / Fallback)
 // ═══════════════════════════════════════════════════════════════
 
 import type { TranslationKeys } from './types';
@@ -110,7 +110,7 @@ const en: TranslationKeys = {
   'auth.statAvailable': '24/7 Available',
 
   // ── Onboarding ──
-  'onboarding.welcome': 'Welcome to samaramAI',
+  'onboarding.welcome': 'Welcome to Medizen AI',
   'onboarding.letsSetup': "Let's set up your health profile",
   'onboarding.howOld': 'How old are you?',
   'onboarding.enterAge': 'Enter your age',
@@ -342,7 +342,7 @@ const en: TranslationKeys = {
 
   // ── AI Assistant ──
   'ai.title': 'AI Health Assistant',
-  'ai.greeting': "Hi! I'm your samaramAI health assistant. Ask me anything about health, medicines, or symptoms.",
+  'ai.greeting': "Hi! I'm your Medizen AI health assistant. Ask me anything about health, medicines, or symptoms.",
   'ai.placeholder': 'Ask me about health, medicines, symptoms...',
   'ai.connectionError': 'Could not connect. Please check your internet and try again.',
   'ai.thinking': 'Thinking...',
@@ -354,7 +354,7 @@ const en: TranslationKeys = {
 
   // ── Dashboard ──
   'dashboard.welcome': 'Welcome to',
-  'dashboard.welcomeTo': 'samaramAI',
+  'dashboard.welcomeTo': 'Medizen AI',
   'dashboard.comingPhase2': 'Your health dashboard is coming in Phase 2. For now, explore these features:',
   'dashboard.exploreFeatures': 'Explore Features',
   'dashboard.checkSymptoms': 'Check Symptoms',
@@ -378,11 +378,11 @@ const en: TranslationKeys = {
   'footer.termsOfService': 'Terms of Service',
   'footer.contactUs': 'Contact Us',
   'footer.medicalDisclaimer': 'Medical Disclaimer:',
-  'footer.disclaimerText': 'samaramAI provides health information for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay seeking it because of something you have read on this platform. In case of emergency, call 108 (India) immediately.',
-  'footer.copyright': '© {{year}} samaramAI. All rights reserved. Built with ❤️ for India.',
+  'footer.disclaimerText': 'Medizen AI provides health information for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay seeking it because of something you have read on this platform. In case of emergency, call 108 (India) immediately.',
+  'footer.copyright': '© {{year}} Medizen AI. All rights reserved. Built with ❤️ for India.',
 
   // ── Landing Page ──
-  'landing.whyExists': 'Why samaramAI Exists',
+  'landing.whyExists': 'Why Medizen AI Exists',
   'landing.whySubtext': 'India has 1 doctor per 1,445 people. Most families navigate health decisions alone, without reliable guidance. We are changing that.',
   'landing.stat1Value': '700M+',
   'landing.stat1Label': 'Indians without easy healthcare access',
@@ -404,7 +404,7 @@ const en: TranslationKeys = {
   'landing.trustDesc': 'Medical-grade technology. No data sold. No spam. Your health info stays yours.',
   'landing.testimonialTitle': 'Trusted by Families Across India',
   'landing.finalCtaTitle': 'Ready to protect your family\'s health?',
-  'landing.finalCtaDesc': 'Join thousands of Indian families using samaramAI for smarter health decisions.',
+  'landing.finalCtaDesc': 'Join thousands of Indian families using Medizen AI for smarter health decisions.',
   'landing.finalCtaButton': 'Start Free — No Card Required',
 
   // ── Language Selector ──

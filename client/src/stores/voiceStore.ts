@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Store (Zustand)
+// Medizen AI — Voice Store (Zustand)
 // ═══════════════════════════════════════════════════════════════
 
 import { create } from 'zustand';

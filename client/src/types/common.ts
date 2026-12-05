@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — TypeScript Type Definitions — Common Types
+// Medizen AI — TypeScript Type Definitions — Common Types
 // ═══════════════════════════════════════════════════════════════
 
 export interface VoicePreferences {

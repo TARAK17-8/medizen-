@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Voice Recognition Service (STT)
+// Medizen AI — Voice Recognition Service (STT)
 // ChatGPT-style real-time voice with silence detection
 // ═══════════════════════════════════════════════════════════════
 

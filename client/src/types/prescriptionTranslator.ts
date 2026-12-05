@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Prescription Translator Type Definitions
+// Medizen AI — Prescription Translator Type Definitions
 // ═══════════════════════════════════════════════════════════════
 
 export interface MedicineTableEntry {
@@ -11,6 +11,7 @@ export interface MedicineTableEntry {
 }
 
 export interface PreservedElements {
+  patientName?: string | null;
   medicineNames: string[];
   dosages: string[];
   doctorName: string | null;
@@ -23,6 +24,9 @@ export interface PrescriptionTranslationResult {
   cleanedText: string;
   translatedText: string;
   explanation: string;
+  patientName?: string;
+  doctorName?: string;
+  prescriptionDate?: string;
   medicineTable: MedicineTableEntry[];
   generalInstructions: string | null;
   followUpNote: string | null;

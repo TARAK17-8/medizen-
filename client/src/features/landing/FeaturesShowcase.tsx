@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Features Showcase
+// Medizen AI — Features Showcase
 // Alternating left/right split layouts, dark/light sections
 // ═══════════════════════════════════════════════════════════════
 

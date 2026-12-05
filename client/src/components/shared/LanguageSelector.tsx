@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Language Selector Component
+// Medizen AI — Language Selector Component
 // Compact globe-icon dropdown for switching languages
 // ═══════════════════════════════════════════════════════════════
 

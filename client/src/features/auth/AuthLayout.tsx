@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Auth Layout
+// Medizen AI — Auth Layout
 // Split screen: 60% cinematic left + 40% clean form right
 // ═══════════════════════════════════════════════════════════════
 

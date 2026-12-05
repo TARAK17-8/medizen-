@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Animated ECG Heartbeat Waveform (SVG)
+// Medizen AI — Animated ECG Heartbeat Waveform (SVG)
 // Thin, semi-transparent, self-drawing, looping heartbeat line
 // ═══════════════════════════════════════════════════════════════
 

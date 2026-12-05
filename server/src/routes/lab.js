@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Lab Value Analysis Routes (Groq AI)
+// Medizen AI — Lab Value Analysis Routes (Groq AI)
 // Patient-context-aware lab result interpretation
 // ═══════════════════════════════════════════════════════════════
 

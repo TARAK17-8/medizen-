@@ -1,12 +1,13 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Medicine Scanner Type Definitions
+// Medizen AI — Medicine Scanner Type Definitions
 // ═══════════════════════════════════════════════════════════════
 
 export interface MedicineInfo {
   brandName: string;
   genericName: string;
   strength: string;
-  form: 'tablet' | 'capsule' | 'syrup' | 'injection' | 'cream' | 'other';
+  form: string;
+  composition?: string;
   manufacturer: string;
   expiryDate: string;
   batchNumber: string;
@@ -24,7 +25,7 @@ export interface MedicineDetails {
   };
   contraindications: string[];
   interactions: DrugInteraction[];
-  expiryStatus: 'safe' | 'expiring_soon' | 'expired';
+  expiryStatus: 'safe' | 'expiring_soon' | 'expired' | 'unknown';
 }
 
 export interface DrugInteraction {

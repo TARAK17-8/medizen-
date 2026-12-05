@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// samaramAI — Analysis Results & Emergency Screen
+// Medizen AI — Analysis Results & Emergency Screen
 // ═══════════════════════════════════════════════════════════════
 
 import { motion } from 'framer-motion';
@@ -173,7 +173,7 @@ function EmergencyScreen() {
         >
           <Shield size={24} color="var(--color-emergency)" />
           <span className="text-label" style={{ color: 'var(--color-emergency)', fontSize: '0.75rem' }}>
-            samaramAI EMERGENCY ALERT
+            Medizen AI EMERGENCY ALERT
           </span>
         </motion.div>
 
@@ -217,7 +217,7 @@ function EmergencyScreen() {
         {/* Alert family */}
         <button
           onClick={() => {
-            const msg = encodeURIComponent('EMERGENCY: I need help. My samaramAI health check detected an emergency pattern. Please call me immediately.');
+            const msg = encodeURIComponent('EMERGENCY: I need help. My Medizen AI health check detected an emergency pattern. Please call me immediately.');
             window.open(`https://wa.me/?text=${msg}`, '_blank');
           }}
           className="btn-secondary"
